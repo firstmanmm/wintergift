@@ -25,6 +25,7 @@
   </script>
   <title>一份冬日礼物 · WinterGift</title>
   <link rel="stylesheet" href="/css/gift.css">
+  <link rel="stylesheet" href="/css/music.css">
   <script type="module" src="/js/gift.js"></script>
 </head>
 <body class="winter">
@@ -50,28 +51,27 @@
     <section id="experience" hidden>
       <div id="countdown" role="timer" aria-label="距离 2027 年" hidden></div>
       <nav id="controls" aria-label="礼物控制">
-        <div class="music-player">
-          <button id="music" type="button"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#music"/></svg><span>音乐</span></button>
-          <button class="volume-toggle" type="button" aria-label="调节音量" aria-controls="volume-panel" aria-expanded="false">
-            <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#down"/></svg>
-          </button>
-          <div id="volume-panel" role="group" aria-label="音乐设置">
-            <label for="music-track">背景音乐</label>
-            <div class="track-choice">
-              <select id="music-track"></select>
-              <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#down"/></svg>
-            </div>
-            <div class="level">
-              <label for="volume">音量</label>
-              <input id="volume" type="range" min="0" max="100" value="75" step="1">
-              <output for="volume">75%</output>
-            </div>
-          </div>
-        </div>
+        <button id="music" type="button" aria-label="音乐设置" aria-controls="volume-panel" aria-expanded="false">
+          <span class="music-mark" aria-hidden="true"><svg class="icon"><use href="/assets/icons.svg#music"/></svg><i></i><i></i><i></i></span>
+          <span>音乐</span><svg class="icon chevron" aria-hidden="true"><use href="/assets/icons.svg#down"/></svg>
+        </button>
         <button id="replay" type="button" title="重播动画" aria-label="重播动画"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#replay"/></svg><span>重播</span></button>
         <button id="reset" type="button" title="视角复位" aria-label="视角复位"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#reset"/></svg><span>复位</span></button>
         <button id="replies" type="button" title="回信"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#reply"/></svg>回信 <b id="count">0</b></button>
       </nav>
+      <section id="volume-panel" class="track-panel" aria-label="音乐设置" inert>
+        <div class="now-playing">
+          <span class="music-mark" aria-hidden="true"><svg class="icon"><use href="/assets/icons.svg#music"/></svg><i></i><i></i><i></i></span>
+          <div class="track-title" aria-live="polite"></div><span class="track-type"></span>
+          <button id="audition" type="button" aria-label="播放音乐" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#play"/></svg></button>
+        </div>
+        <div class="level">
+          <label for="volume"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#speaker"/></svg>音量</label>
+          <input id="volume" type="range" min="0" max="100" value="75" step="1">
+          <output for="volume">75%</output>
+        </div>
+        <div id="track-list" role="listbox" aria-label="背景音乐" tabindex="0"></div>
+      </section>
       <button class="pill" id="transform" hidden><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#spark"/></svg><span>散作漫天星海</span></button>
       <div class="dedication">
         <h1><span id="recipient"></span> <span class="signature">Merry Christmas</span></h1>

@@ -1,5 +1,6 @@
 import { api } from './shared.js';
 import { scores } from './scores.js';
+import { trackPanel } from './track-panel.js';
 
 export function audioPath(id) {
     if (!/^file:[^./\\:\x00-\x1f][^/\\:\x00-\x1f]*\.(mp3|ogg|m4a)$/i.test(id)) return null;
@@ -8,26 +9,18 @@ export function audioPath(id) {
 
 // The embedded scores stay usable if the server list is temporarily unavailable.
 // Only the current file list is cached. Never persist a server URL in a gift.
-export function trackPicker(select, onSelect, onRemoved) {
-    // During a rolling update an old document may still lack the selector.
-    if (!select) return { set() {}, has: id => scores.has(id), refresh() {} };
+export function trackPicker(onSelect, onRemoved) {
     let files, selected, loading = false;
-    const group = (label, entries) => {
-        const node = document.createElement('optgroup');
-        node.label = label;
-        for (const [id, name] of entries) node.append(new Option(name, id));
-        return node;
-    };
-    const builtins = group('内置编曲', [...scores].map(([id, score]) => [id, score.name]));
+    const panel = trackPanel(onSelect, refresh);
     function render() {
-        select.replaceChildren(builtins);
-        if (files?.size) select.append(group('服务器曲库', files));
-        if (!files && audioPath(selected)) select.append(new Option(selected.slice(5), selected));
-        select.value = selected;
+        const tracks = new Map([...scores].map(([id, score]) => [id, score.name]));
+        if (files) files.forEach((name, id) => tracks.set(id, name));
+        else if (audioPath(selected)) tracks.set(selected, selected.slice(5, selected.lastIndexOf('.')));
+        panel.render(tracks, selected);
     }
     function set(id) {
         selected = id;
-        if (select.value !== id) render();
+        if (!panel.select(id)) render();
     }
     function has(id) {
         return scores.has(id) || (!!audioPath(id) && (!files || files.has(id)));
@@ -49,8 +42,6 @@ export function trackPicker(select, onSelect, onRemoved) {
             loading = false;
         }
     }
-    select.addEventListener('change', () => onSelect(select.value));
-    select.addEventListener('focus', refresh);
     document.addEventListener('visibilitychange', refresh);
     window.addEventListener('focus', refresh);
     let timer = setInterval(refresh, 30000);
@@ -62,5 +53,5 @@ export function trackPicker(select, onSelect, onRemoved) {
         }
     });
     refresh();
-    return { set, has, refresh };
+    return { set, has };
 }

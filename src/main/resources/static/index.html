@@ -26,6 +26,7 @@
   <title>WinterGift · 冬日礼物工坊</title>
   <meta name="description" content="点亮一棵圣诞树，送一场跨年烟花，或在极光下许愿。把合照和想说的话，装进一份专属的 3D 礼物。">
   <link rel="stylesheet" href="/css/workshop.css">
+  <link rel="stylesheet" href="/css/music.css">
   <script src="/vendor/qrcode.js" defer></script>
   <script type="module" src="/js/workshop.js"></script>
 </head>
@@ -87,11 +88,12 @@
       </div>
       <div class="music-row">
         <label for="music-track">背景音乐</label>
-        <div class="track-choice">
-          <select id="music-track" name="musicTrack"></select>
-          <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#down"/></svg>
-        </div>
-        <button type="button" id="audition" class="pill" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#music"/></svg><span>试听</span></button>
+        <button type="button" id="music-track" class="track-trigger" aria-expanded="false" aria-haspopup="listbox" aria-controls="track-list">
+          <span class="music-mark" aria-hidden="true"><svg class="icon"><use href="/assets/icons.svg#music"/></svg><i></i><i></i><i></i></span>
+          <span class="track-title"></span><span class="track-type"></span>
+          <svg class="icon chevron" aria-hidden="true"><use href="/assets/icons.svg#down"/></svg>
+        </button>
+        <button type="button" id="audition" aria-label="试听音乐" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#play"/></svg><span>试听</span></button>
       </div>
       <div class="message-settings">
         <div class="letter-field">
@@ -129,6 +131,9 @@
       </div>
     </form>
   </main>
+  <div id="track-panel" class="track-panel" inert>
+    <div id="track-list" role="listbox" aria-label="背景音乐" tabindex="0"></div>
+  </div>
   <dialog id="guide" class="glass">
     <button data-close class="close" aria-label="关闭"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#close"/></svg></button>
     <h2>使用指南</h2>

@@ -3,7 +3,7 @@ import { volumeControl } from './volume.js';
 import { scores } from './scores.js';
 import { audioPath, trackPicker } from './music-library.js';
 import { orchestra, recording, mediaElement, prepareMedia } from './music-sources.js';
-import { toast } from './shared.js';
+import { $, toast } from './shared.js';
 
 const FADE = .15;
 function ramp(ctx, param, value, duration) {
@@ -17,10 +17,11 @@ function ramp(ctx, param, value, duration) {
     param.linearRampToValueAtTime(value, now + duration);
 }
 
-export function musicBox(button, onChange, { pendingGift = false } = {}) {
+export function musicBox({ pendingGift = false } = {}) {
     const giftPage = pendingGift;
-    const audition = document.querySelector('#audition');
-    const picker = trackPicker(document.querySelector('#music-track'), choose, unavailable);
+    const listen = $('#listen');
+    const audition = $('#audition');
+    const picker = trackPicker(choose, unavailable);
     let ctx, bus, current, volume, suspendTimer, primedAudio;
     let requested = false, active = false;
     let recommendation, selected, offset = 0;
@@ -28,17 +29,23 @@ export function musicBox(button, onChange, { pendingGift = false } = {}) {
     volumeControl(level => {
         volume = level;
         if (bus) ramp(ctx, bus.masterGain.gain, MAX_GAIN * level, .035);
-    }, picker.refresh);
+    });
 
     function state(playing) {
         active = playing;
-        for (const control of [button, audition]) {
+        document.body.classList.toggle('music-playing', playing);
+        for (const control of [listen, audition]) {
             if (!control) continue;
             control.setAttribute('aria-pressed', String(playing));
             control.title = playing ? '暂停音乐' : '播放音乐';
             control.setAttribute('aria-label', control.title);
         }
-        onChange(playing);
+        if (listen) {
+            $('#listen span').textContent = playing ? '暂停试听' : '音乐试听';
+            $('#listen use').setAttribute('href', '/assets/icons.svg#' + (playing ? 'sound' : 'music'));
+            $('#audition span').textContent = playing ? '暂停' : '试听';
+        }
+        $('#audition use').setAttribute('href', '/assets/icons.svg#' + (playing ? 'pause' : 'play'));
     }
 
     function retire() {
@@ -164,10 +171,10 @@ export function musicBox(button, onChange, { pendingGift = false } = {}) {
     }
 
     const toggle = () => active ? pause() : play();
-    button.addEventListener('click', toggle);
-    audition?.addEventListener('click', toggle);
+    listen?.addEventListener('click', toggle);
+    audition.addEventListener('click', toggle);
     function onGesture(event) {
-        if (!active && !button.contains(event.target) && !audition?.contains(event.target)) prime();
+        if (!active && !listen?.contains(event.target) && !audition.contains(event.target)) prime();
     }
     for (const type of ['pointerdown', 'touchend', 'click', 'keydown', 'WeixinJSBridgeReady']) {
         document.addEventListener(type, onGesture, { capture: true, passive: true });

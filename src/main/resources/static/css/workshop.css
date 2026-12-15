@@ -48,9 +48,6 @@
 }
 #creator>*,.message-settings>*{flex:none;min-width:0}
 .message-settings{display:contents}
-.music-row{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:12px}
-#audition{height:38px;padding:0 14px;font-size:13px;gap:6px;border-radius:10px;color:#b8ddff}
-#audition[aria-pressed=true]{color:#d1edff;background:#4375b548;border-color:#98cdff7d}
 #creator h2{display:flex;align-items:center;gap:13px}
 .submit-bar{
   position:sticky;bottom:0;z-index:2;margin:calc(-1 * var(--gap)) calc(-1 * var(--pad)) 0;
@@ -188,8 +185,6 @@ summary>.icon:last-child{margin-left:auto;transition:transform .2s}
   #theatre button{right:auto;left:50%;bottom:max(18px,env(safe-area-inset-bottom));transform:translateX(-50%)}
 }
 @media(max-width:500px){
-  .music-row{gap:8px}
-  #audition{padding:0 10px}
   #creator{--pad:17px;padding-top:21px}
   #filters button{padding:0 9px}
   .pair{gap:10px}

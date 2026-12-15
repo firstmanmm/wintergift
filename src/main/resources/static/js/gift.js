@@ -1,14 +1,11 @@
-import { $, api, runScene, icon, toast } from './shared.js';
+import { $, api, runScene, toast } from './shared.js';
 import { GALAXY, NEW_YEAR, templates, wishes, showCountdown } from './templates.js';
 import { musicBox } from './music.js';
 
 const preview = window.parent !== window && new URLSearchParams(location.search).has('preview');
 const code = location.pathname.match(/^\/g\/([A-Za-z0-9]{6})$/)?.[1];
 const path = 'gifts/' + code;
-const box = musicBox($('#music'), active => {
-    $('#music svg').replaceWith(icon(active ? 'sound' : 'music'));
-    $('#music span').textContent = active ? '暂停' : '音乐';
-}, { pendingGift: true });
+const box = musicBox({ pendingGift: true });
 let controls, replies = [], refreshing = 0;
 
 function showError(form, message) {

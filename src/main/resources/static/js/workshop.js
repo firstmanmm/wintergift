@@ -5,12 +5,7 @@ import { musicBox } from './music.js';
 const form = $('#creator');
 const fields = form.elements;
 const photos = [];
-const music = musicBox($('#listen'), active => {
-    $('#listen span').textContent = active ? '暂停试听' : '音乐试听';
-    $('#listen svg').replaceWith(icon(active ? 'sound' : 'music'));
-    $('#audition span').textContent = active ? '暂停' : '试听';
-    $('#audition svg').replaceWith(icon(active ? 'sound' : 'music'));
-});
+const music = musicBox();
 for (const [id, template] of templates) {
     const card = $('#card').content.firstElementChild.cloneNode(true);
     card.classList.add(template.theme);

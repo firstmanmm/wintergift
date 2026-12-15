@@ -1,4 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg">
+  <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M6 4.8c0-1.4 1.5-2.2 2.7-1.5l12 7.2a1.75 1.75 0 0 1 0 3l-12 7.2A1.75 1.75 0 0 1 6 19.2Z"/></symbol>
+  <symbol id="pause" viewBox="0 0 24 24"><path d="M8 5.5v13m8-13v13" stroke-width="4.4"/></symbol>
+  <symbol id="speaker" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 9a5 5 0 0 1 0 6m3-9a9 9 0 0 1 0 12"/></symbol>
+  <symbol id="heart" viewBox="0 0 24 24"><path d="M12 20C9 17.6 3 13.3 3 8.9 3 4 9 2 12 7c3-5 9-3 9 1.9 0 4.4-6 8.7-9 11.1Z"/></symbol>
+  <symbol id="bell" viewBox="0 0 24 24"><path d="M12 2v2m-2 16a2.6 2.6 0 0 0 4 0M4 17h16l-2.3-4V9a5.7 5.7 0 0 0-11.4 0v4Z"/></symbol>
+  <symbol id="moon" viewBox="0 0 24 24"><path d="M20.5 14.7A9 9 0 0 1 9.3 3.5a9 9 0 1 0 11.2 11.2ZM17 3v6m-3-3h6"/></symbol>
+  <symbol id="disc" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.4"/><path d="M6.5 11A6 6 0 0 1 11 6.5M17.5 13a6 6 0 0 1-4.5 4.5"/></symbol>
   <symbol id="sound" viewBox="0 0 24 24"><path d="M3 10v4m4-8v12m5-15v18m5-14v10m4-7v4"/></symbol>
   <symbol id="silent" viewBox="0 0 24 24"><path d="M3 10v4m4-8v12m5-15v18m4-11 5 5m0-5-5 5"/></symbol>
   <symbol id="help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.2"/><path d="M9 9a3 3 0 1 1 4.8 2.4c-1 .6-1.8 1.1-1.8 2.3m0 3v.1"/></symbol>

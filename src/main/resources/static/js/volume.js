@@ -11,20 +11,17 @@ function savedVolume() {
     return DEFAULT_VOLUME;
 }
 
-export function volumeControl(onLevel, onOpen) {
+export function volumeControl(onLevel) {
     const player = document.querySelector('.music-player');
-    // A cached page from the previous release may still have just the play button.
-    if (!player) return onLevel(savedVolume() / 100);
-    const toggle = player.querySelector('.volume-toggle');
-    const tracks = player.querySelector('#music-track');
-    const slider = player.querySelector('input[type=range]');
-    const readout = player.querySelector('output');
+    const toggle = player?.querySelector('.volume-toggle');
+    const slider = document.querySelector('#volume');
+    const readout = document.querySelector('output[for=volume]');
     function update(level) {
         slider.value = String(level);
         slider.style.setProperty('--level', level + '%');
         slider.setAttribute('aria-valuetext', level + '%');
         readout.value = level + '%';
-        toggle.setAttribute('aria-label', (tracks ? '选曲和音量' : '调节音量') + '，当前 ' + level + '%');
+        toggle?.setAttribute('aria-label', '调节音量，当前 ' + level + '%');
         onLevel(level / 100);
     }
     update(savedVolume());
@@ -39,7 +36,9 @@ export function volumeControl(onLevel, onOpen) {
         if (event.persisted) update(savedVolume());
     });
 
-    const bar = player.closest('.site-bar') || player.closest('nav');
+    // Only the compact workshop header has an independent volume disclosure.
+    if (!toggle) return;
+    const bar = player.closest('.site-bar');
     let hideTimer;
     const isOpen = () => toggle.getAttribute('aria-expanded') === 'true';
     function close() {
@@ -49,15 +48,14 @@ export function volumeControl(onLevel, onOpen) {
     }
     function autoHide() {
         clearTimeout(hideTimer);
-        if (!tracks && isOpen()) hideTimer = setTimeout(close, 3500);
+        if (isOpen()) hideTimer = setTimeout(close, 3500);
     }
     toggle.addEventListener('click', event => {
         if (isOpen()) close();
         else {
             toggle.setAttribute('aria-expanded', 'true');
             bar.classList.add('volume-open');
-            (tracks || slider).focus({ preventScroll: true });
-            onOpen?.();
+            slider.focus({ preventScroll: true });
             if (event.detail) autoHide();
         }
     });
