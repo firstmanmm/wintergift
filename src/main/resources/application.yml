@@ -1,0 +1,29 @@
+spring:
+  application:
+    name: wintergift
+  datasource:
+    url: jdbc:mysql://${DB_HOST}:${DB_PORT:3306}/${DB_NAME:wintergift}?characterEncoding=UTF-8&connectionTimeZone=${app.time-zone}
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+  sql:
+    init:
+      mode: never
+  servlet:
+    multipart:
+      max-file-size: 5MB
+      max-request-size: 6MB
+
+server:
+  servlet:
+    session:
+      tracking-modes: cookie
+      cookie:
+        name: WINTERGIFT_SESSION
+        path: /api/gifts
+        http-only: true
+        same-site: lax
+
+app:
+  upload-dir: ${UPLOAD_DIR:./data/uploads}
+  audio-dir: ${AUDIO_DIR:./data/audio}
+  time-zone: Asia/Shanghai

@@ -1,0 +1,12 @@
+**
+!pom.xml
+!target/
+target/**
+!target/wintergift.jar
+!src/
+!src/**
+**/.env*
+**/*.pem
+**/*.key
+**/*.p12
+**/*.jks

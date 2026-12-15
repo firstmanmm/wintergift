@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="referrer" content="no-referrer">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#030712">
+  <link rel="icon" href="/assets/flake.svg">
+  <link rel="preload" as="font" type="font/woff2" href="/assets/signature.woff2" crossorigin>
+  <link rel="stylesheet" href="/css/base.css">
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+    },
+    "scopes": {
+      "/local-templates/": {
+        "three": "/vendor/three.module.min.js",
+        "three/addons/": "/vendor/addons/"
+      },
+      "/vendor/": { "three": "/vendor/three.module.min.js" }
+    }
+  }
+  </script>
+  <title>一份冬日礼物 · WinterGift</title>
+  <link rel="stylesheet" href="/css/gift.css">
+  <script type="module" src="/js/gift.js"></script>
+</head>
+<body class="winter">
+  <main>
+    <div id="scene" class="scene"></div>
+    <section id="gate">
+      <div id="loading" role="status"><img class="seal" src="/assets/flake.svg" alt="">正在点亮星光…</div>
+      <form id="unlock" class="glass" hidden>
+        <div class="keyhole"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#gift"/></svg></div>
+        <p class="signature">Merry Christmas</p>
+        <h1>送给 <span id="to"></span> 的礼物</h1>
+        <p id="hint"></p>
+        <input type="password" name="passcode" required maxlength="128" aria-label="解锁暗号" placeholder="输入解锁暗号" autocomplete="off">
+        <p class="error" role="alert" hidden></p>
+        <button class="primary" type="submit"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#lock"/></svg>拆开礼物</button>
+      </form>
+      <div id="unavailable" class="glass" hidden>
+        <img class="seal" src="/assets/flake.svg" alt="">
+        <h2></h2><p>请确认链接完整，或稍后再试。</p>
+        <a href="/" class="pill">去定制一份礼物 <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#right"/></svg></a>
+      </div>
+    </section>
+    <section id="experience" hidden>
+      <div id="countdown" role="timer" aria-label="距离 2027 年" hidden></div>
+      <nav id="controls" aria-label="礼物控制">
+        <div class="music-player">
+          <button id="music" type="button"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#music"/></svg><span>音乐</span></button>
+          <button class="volume-toggle" type="button" aria-label="调节音量" aria-controls="volume-panel" aria-expanded="false">
+            <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#down"/></svg>
+          </button>
+          <div id="volume-panel" role="group" aria-label="音乐设置">
+            <label for="music-track">背景音乐</label>
+            <div class="track-choice">
+              <select id="music-track"></select>
+              <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#down"/></svg>
+            </div>
+            <div class="level">
+              <label for="volume">音量</label>
+              <input id="volume" type="range" min="0" max="100" value="75" step="1">
+              <output for="volume">75%</output>
+            </div>
+          </div>
+        </div>
+        <button id="replay" type="button" title="重播动画" aria-label="重播动画"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#replay"/></svg><span>重播</span></button>
+        <button id="reset" type="button" title="视角复位" aria-label="视角复位"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#reset"/></svg><span>复位</span></button>
+        <button id="replies" type="button" title="回信"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#reply"/></svg>回信 <b id="count">0</b></button>
+      </nav>
+      <button class="pill" id="transform" hidden><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#spark"/></svg><span>散作漫天星海</span></button>
+      <div class="dedication">
+        <h1><span id="recipient"></span> <span class="signature">Merry Christmas</span></h1>
+        <button id="letter" class="pill"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#mail"/></svg>查看祝福信</button>
+      </div>
+      <a class="pill" id="return" href="/">我也要送给 TA <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#right"/></svg></a>
+      <div id="fly" role="status"></div>
+    </section>
+    <dialog class="glass" id="envelope">
+      <button data-close class="close" aria-label="关闭"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#close"/></svg></button>
+      <img class="seal" src="/assets/flake.svg" alt="">
+      <h2 id="salutation"></h2>
+      <p id="message"></p>
+      <p id="signature"></p>
+      <div id="fallback-photos"></div>
+      <button id="answer" class="pill"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#reply"/></svg>写一封回信</button>
+    </dialog>
+    <dialog class="glass" id="drawer">
+      <button data-close class="close" aria-label="关闭"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#close"/></svg></button>
+      <h2>礼物回信</h2>
+      <div id="messages" aria-live="polite"></div>
+      <form id="reply">
+        <input name="authorName" maxlength="48" placeholder="你的昵称" aria-label="你的昵称" required>
+        <textarea name="content" maxlength="200" rows="3" placeholder="写下你想说的话…" aria-label="回信内容" required></textarea>
+        <p class="error" role="alert" hidden></p>
+        <button type="submit" class="primary"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#send"/></svg>发送回信</button>
+      </form>
+    </dialog>
+    <dialog id="viewer">
+      <button data-close class="close" aria-label="关闭"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#close"/></svg></button>
+      <img alt="回忆照片">
+    </dialog>
+    <div id="toast" role="status"></div>
+  </main>
+</body>
+</html>

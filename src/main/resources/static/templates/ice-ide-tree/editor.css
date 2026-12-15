@@ -1,0 +1,79 @@
+.winter-ide {
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: min(46vw, 480px);
+    color: #93cef7;
+    font: 12px/1.8 "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+    pointer-events: none;
+    user-select: none;
+}
+.ide-files {
+    position: absolute;
+    left: clamp(20px, 3vw, 54px);
+    top: 22px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    pointer-events: auto;
+}
+.ide-files button {
+    font: inherit;
+    color: #85a7c9;
+    background: transparent;
+    border: 0;
+    padding: 3px 8px;
+    cursor: pointer;
+}
+.ide-files button[aria-pressed=true] {
+    color: #d7ebff;
+    background: rgba(98, 170, 243, .1);
+    border-radius: 6px;
+}
+.ide-files .ide-run, .ide-files span { color: #78e8cd; }
+.ide-files span { letter-spacing: 1px; font-size: 10px; }
+.ide-files span::before {
+    display: inline-block;
+    content: "";
+    background: currentColor;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    margin-right: 8px;
+    box-shadow: 0 0 10px currentColor;
+    animation: winter-run 1.7s ease-in-out infinite alternate;
+}
+.winter-ide ol {
+    position: absolute;
+    inset: 84px 0 170px clamp(20px, 3vw, 54px);
+    overflow: hidden;
+    white-space: pre;
+    margin: 0;
+    padding-left: 34px;
+    mask-image: linear-gradient(to right, #000 38%, transparent 94%);
+    opacity: .34;
+}
+.winter-ide li { padding-left: 14px; border-left: 1px solid #87b8ff33; }
+.winter-ide li::marker { color: #8b9fb6; }
+.winter-ide .keyword { color: #d6aaff; }
+.winter-ide .comment { color: #8be9d4; }
+.ide-log {
+    position: absolute;
+    left: clamp(20px, 3vw, 54px);
+    bottom: 5%;
+    opacity: .79;
+}
+.ide-log pre { font: inherit; margin: 0; }
+.ide-log pre::after {
+    content: "\258c";
+    margin-left: 4px;
+    animation: winter-run .62s steps(2) infinite alternate;
+}
+@keyframes winter-run { to { opacity: .22; } }
+@media (max-width: 850px) {
+    .winter-ide ol, .ide-files button, .ide-files .ide-run { display: none; }
+    .ide-files { top: 26px; pointer-events: none; }
+    .ide-log { bottom: auto; top: 68px; font-size: 10px; opacity: .62; }
+}
+@media (max-width: 520px), (max-height: 500px) {
+    .ide-log { display: none; }
+}
